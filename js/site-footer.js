@@ -1,3 +1,14 @@
+// Si le site est affiché dans le cadre d'un autre site : il se masque
+// et tente de reprendre toute la fenêtre
+if (window.top !== window.self) {
+  document.documentElement.style.visibility = "hidden";
+  try {
+    window.top.location = window.self.location.href;
+  } catch (e) {
+    // navigation bloquée par le navigateur : le site reste masqué
+  }
+}
+
 // Web Component pour le pied de page commun à toutes les pages
 
 // Racine du site, déduite de l'emplacement de ce script (js/site-footer.js)

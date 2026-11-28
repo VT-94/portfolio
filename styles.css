@@ -11,7 +11,7 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
-/* Flèches, icône du menu et symbole du bandeau */
+/* Flèches et icône du menu */
 @font-face {
   font-family: "Roboto";
   font-style: normal;
@@ -44,7 +44,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 120px;
+  scroll-padding-top: 70px;
 }
 
 * {
@@ -134,25 +134,8 @@ li {
   color: var(--primary-bg);
 }
 
-.bandeau-info {
-  position: fixed;
-  top: 60px;
-  left: 0;
-  width: 100vw;
-  background: red;
-  color: white;
-  text-align: center;
-  font-weight: bold;
-  padding: 12px 0 10px 0;
-  font-size: 1.5em;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  z-index: 1100;
-  border-top: 1px solid #fffbe6;
-}
-
 main {
-  margin-top: 110px;
+  margin-top: 60px;
 }
 
 /* Hero */
@@ -263,6 +246,42 @@ main {
 }
 
 /* Réalisations */
+.pastille-a-venir {
+  display: block;
+  width: fit-content;
+  margin: -10px auto 20px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background-color: var(--accent-color);
+  color: black;
+  font-size: 0.95em;
+  font-weight: bold;
+  animation: pulsation 2.2s ease-in-out infinite;
+}
+
+@keyframes pulsation {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(212, 160, 23, 0);
+  }
+}
+
+/* Pas d'animation pour les visiteurs qui ont demandé à limiter les mouvements */
+@media (prefers-reduced-motion: reduce) {
+  .pastille-a-venir {
+    animation: none;
+  }
+}
+
+/* Réalisations en attente : vignettes non cliquables */
+.realisations-container.en-attente a {
+  pointer-events: none;
+  cursor: default;
+}
+
 .realisations-container {
   margin: 50px 0;
   display: flex;

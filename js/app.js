@@ -1,7 +1,3 @@
-const aujourdHui = new Date();
-document.getElementById("date").textContent =
-  aujourdHui.toLocaleDateString("fr-FR");
-
 // Mémorisation de la position de scroll pour le retour arrière
 window.addEventListener("pagehide", () => {
   sessionStorage.setItem("scroll-index", window.scrollY);
@@ -14,6 +10,16 @@ window.addEventListener("pageshow", (e) => {
     sessionStorage.removeItem("scroll-index");
   }
 });
+
+// Réalisations en attente : liens désactivés (souris et clavier), rien n’est supprimé
+document
+  .querySelectorAll(".realisations-container.en-attente a")
+  .forEach((lien) => {
+    lien.setAttribute("aria-disabled", "true");
+    lien.setAttribute("tabindex", "-1");
+    lien.removeAttribute("title");
+    lien.addEventListener("click", (e) => e.preventDefault());
+  });
 
 // Onglets Parcours (accordéons)
 document.querySelectorAll(".section-toggle").forEach((toggle) => {

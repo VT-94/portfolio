@@ -24,12 +24,6 @@ document.querySelectorAll(".section-toggle").forEach((toggle) => {
       content.style.maxHeight = "0";
       content.classList.remove("open");
     } else {
-      // Fermer toutes les autres sections avant d'ouvrir celle-ci
-      document.querySelectorAll(".section-content").forEach((section) => {
-        section.style.maxHeight = "0";
-        section.classList.remove("open");
-      });
-
       content.style.maxHeight = content.scrollHeight + "px";
       content.classList.add("open");
     }

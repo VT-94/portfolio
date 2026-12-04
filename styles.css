@@ -418,10 +418,14 @@ main {
 .section-content {
   max-height: 0;
   overflow: hidden;
-  padding-top: 10px;
   transition: max-height 0.3s ease-out;
   background-color: var(--tertiary-bg);
   border-radius: var(--border-radius);
+}
+
+/* Espace du haut porté par le contenu : la boîte fermée retombe à zéro */
+.section-content > :first-child {
+  margin-top: 10px;
 }
 
 .section-content ul {

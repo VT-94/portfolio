@@ -451,6 +451,23 @@ main {
   color: var(--accent-color);
 }
 
+/* Chevron indiquant que la boîte s'ouvre ; pivote vers le haut une fois ouverte */
+.section-toggle::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 14px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-4px) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.section-toggle.open::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
 .titre_parcours {
   font-family: "Space Grotesk", sans-serif;
   text-align: center;
@@ -1022,6 +1039,11 @@ main h2 {
 
   .experience-block::before {
     display: none;
+  }
+
+  /* Titre et chevron sur une seule ligne */
+  .section-toggle {
+    font-size: 1.2em;
   }
 
   .parcours-professionnel .section-content,

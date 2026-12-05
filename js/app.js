@@ -29,9 +29,11 @@ document.querySelectorAll(".section-toggle").forEach((toggle) => {
     if (content.classList.contains("open")) {
       content.style.maxHeight = "0";
       content.classList.remove("open");
+      toggle.classList.remove("open");
     } else {
       content.style.maxHeight = content.scrollHeight + "px";
       content.classList.add("open");
+      toggle.classList.add("open");
     }
   });
 });

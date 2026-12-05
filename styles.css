@@ -505,6 +505,10 @@ main {
 #contact {
   color: var(--text-color);
   border-radius: 6px;
+}
+
+/* Largeur limitée au texte et au formulaire : le titre garde toute la largeur */
+#contact > div {
   width: 80%;
   margin: auto;
 }

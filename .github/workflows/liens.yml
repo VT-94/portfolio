@@ -18,4 +18,6 @@ jobs:
             --exclude linkedin.com
             --exclude api.web3forms.com
             --accept 200..=299,429
+            --max-retries 4
+            --retry-wait-time 10
             "./**/*.html"

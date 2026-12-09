@@ -3,17 +3,18 @@ class DetailPage extends HTMLElement {
   connectedCallback() {
     const escapeHtml = (value) =>
       String(value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
-    const title = this.getAttribute('title') || 'Réalisation';
-    const subtitle = this.getAttribute('subtitle') || '';
-    const imageSrc = this.getAttribute('image-src') || '';
-    const imageAlt = this.getAttribute('image-alt') || 'Image';
-    const backLink = this.getAttribute('back-link') || '../index.html#realisations';
+    const title = this.getAttribute("title") || "Réalisation";
+    const subtitle = this.getAttribute("subtitle") || "";
+    const imageSrc = this.getAttribute("image-src") || "";
+    const imageAlt = this.getAttribute("image-alt") || "Image";
+    const backLink =
+      this.getAttribute("back-link") || "../index.html#realisations";
 
     const safeTitle = escapeHtml(title);
     const safeSubtitle = escapeHtml(subtitle);
@@ -24,9 +25,9 @@ class DetailPage extends HTMLElement {
     // Récupérer et STOCKER le contenu des slots AVANT de modifier innerHTML
     const descriptionSlot = this.querySelector('[slot="description"]');
     const contentSlot = this.querySelector('[slot="content"]');
-    
-    const descriptionContent = descriptionSlot ? descriptionSlot.innerHTML : '';
-    const contentContent = contentSlot ? contentSlot.innerHTML : '';
+
+    const descriptionContent = descriptionSlot ? descriptionSlot.innerHTML : "";
+    const contentContent = contentSlot ? contentSlot.innerHTML : "";
 
     const template = `
       <div class="detail-container">
@@ -36,7 +37,7 @@ class DetailPage extends HTMLElement {
         </header>
 
         <div class="detail-content">
-          ${descriptionContent ? '<section class="detail-section"><h2>Présentation</h2>' + descriptionContent + '</section>' : ''}
+          ${descriptionContent ? '<section class="detail-section"><h2>Présentation</h2>' + descriptionContent + "</section>" : ""}
 
           <div class="detail-image-container">
             <img 
@@ -46,7 +47,7 @@ class DetailPage extends HTMLElement {
             />
           </div>
 
-          ${contentContent ? '<section class="detail-section"><h2>À propos de ce projet</h2>' + contentContent + '</section>' : ''}
+          ${contentContent ? '<section class="detail-section"><h2>À propos de ce projet</h2>' + contentContent + "</section>" : ""}
         </div>
 
         <footer class="detail-footer">
@@ -59,4 +60,4 @@ class DetailPage extends HTMLElement {
   }
 }
 
-customElements.define('detail-page', DetailPage);
+customElements.define("detail-page", DetailPage);

@@ -72,7 +72,8 @@ if (burger && bandeau) {
 // Formulaire de contact
 const TEST_MODE = false; // true pour tester le formulaire directement, repasser à false avant mise en ligne
 const TEST_ERROR = false; // true pour tester la popup d'erreur, false pour tester la popup de succès
-const SUCCESS_MESSAGE = "Votre message a bien été transmis. Je reviendrai prochainement vers vous par e-mail.\nMerci !";
+const SUCCESS_MESSAGE =
+  "Votre message a bien été transmis. Je reviendrai prochainement vers vous par e-mail.\nMerci !";
 const ERROR_MESSAGE =
   "Une erreur est survenue et votre message n'a pas pu être envoyé.\nSi le problème persiste, vous pouvez me contacter sur LinkedIn :";
 const contactForm = document.getElementById("contactForm");

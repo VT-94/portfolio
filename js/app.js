@@ -22,16 +22,34 @@ document
   });
 
 // Onglets Parcours (accordéons)
-document.querySelectorAll(".section-toggle").forEach((toggle) => {
-  toggle.addEventListener("click", () => {
-    const content = toggle.nextElementSibling;
+const mouvementsReduits = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+document.querySelectorAll(".section-toggle").forEach((toggle) => {
+  const content = toggle.nextElementSibling;
+
+  // Fin de l'ouverture : hauteur libérée, la boîte suit les changements de largeur
+  content.addEventListener("transitionend", (e) => {
+    if (
+      e.target === content &&
+      e.propertyName === "max-height" &&
+      content.classList.contains("open")
+    ) {
+      content.style.maxHeight = "none";
+    }
+  });
+
+  toggle.addEventListener("click", () => {
     if (content.classList.contains("open")) {
+      // Hauteur précise remise avant de descendre à zéro, pour garder l'animation
+      content.style.maxHeight = content.scrollHeight + "px";
+      content.offsetHeight; // force le navigateur à prendre en compte cette hauteur
       content.style.maxHeight = "0";
       content.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
     } else {
-      content.style.maxHeight = content.scrollHeight + "px";
+      content.style.maxHeight = mouvementsReduits.matches
+        ? "none"
+        : content.scrollHeight + "px";
       content.classList.add("open");
       toggle.setAttribute("aria-expanded", "true");
     }

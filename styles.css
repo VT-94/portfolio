@@ -549,12 +549,13 @@ main {
 /* Contact */
 #contact {
   color: var(--text-color);
-  border-radius: 6px;
 }
 
-/* Largeur limitée au texte et au formulaire : le titre garde toute la largeur */
+/* Largeur limitée au texte et au formulaire : le titre garde toute la largeur.
+   Plafond pour les grands écrans, petite marge sur téléphone */
 #contact > div {
-  width: 80%;
+  width: 90%;
+  max-width: 700px;
   margin: auto;
 }
 

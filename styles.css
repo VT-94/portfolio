@@ -462,6 +462,14 @@ main {
   color: var(--accent-color);
 }
 
+/* Contour doré à la navigation au clavier (pas au clic) */
+.section-toggle:focus-visible {
+  color: var(--accent-color);
+  outline: 2px solid var(--accent-color);
+  outline-offset: -4px;
+  border-radius: var(--border-radius);
+}
+
 /* Chevron indiquant que la boîte s'ouvre ; pivote vers le haut une fois ouverte */
 .section-toggle::after {
   content: "";
